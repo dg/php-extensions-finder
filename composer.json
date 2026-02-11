@@ -11,8 +11,8 @@
 		}
 	],
 	"require": {
-		"php": ">=8.0",
-		"nette/command-line": "^1.0",
+		"php": ">=8.2",
+		"nette/command-line": "^2.0.1",
 		"nette/utils": "^4.0",
 		"nikic/php-parser": "^5.7"
 	},

@@ -62,7 +62,7 @@ Update this list when PHP's bundled extensions change.
 
 ### Dependencies
 
-- PHP 8.0+ required
+- PHP 8.2+ required
 - nette/command-line: CLI argument parsing
 - nette/utils: File system utilities (Finder)
 - nikic/php-parser: PHP AST parsing

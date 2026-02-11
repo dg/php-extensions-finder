@@ -13,6 +13,12 @@ class Finder
 	];
 
 
+	public function __construct(
+		private Nette\CommandLine\Console $console = new Nette\CommandLine\Console(STDERR),
+	) {
+	}
+
+
 	public function scan($dir): array
 	{
 		$parser = (new PhpParser\ParserFactory)->createForNewestSupportedVersion();
@@ -26,7 +32,7 @@ class Finder
 			try {
 				$nodes = $parser->parse(file_get_contents($collector->file));
 			} catch (PhpParser\Error $e) {
-				echo $file . ': ' . $e->getMessage() . "\n";
+				$this->console->writeLine($file . ': ' . $e->getMessage(), 'yellow');
 				continue;
 			}
 			$traverser->traverse($nodes);
