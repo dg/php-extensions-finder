@@ -2,10 +2,12 @@
 
 namespace DG\PhpExtensionsFinder;
 
+use function strlen;
+
 
 class Reporter
 {
-	// https://www.php.net/manual/en/extensions.membership.php
+	/** https://www.php.net/manual/en/extensions.membership.php */
 	private array $coreExtensions = ['Core', 'SPL', 'Reflection', 'standard', 'date', 'pcre', 'hash', 'json', 'random'];
 
 
