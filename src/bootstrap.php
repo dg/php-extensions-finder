@@ -2,7 +2,7 @@
 
 namespace DG\PhpExtensionsFinder;
 
-use Nette\CommandLine\{Command, Console, HelpRenderer, Normalizers, Parser};
+use Nette\CommandLine\{Attributes as Cli, Command, Console, HelpRenderer, Normalizers, ParseResult, Runner};
 
 $autoload = is_file(__DIR__ . '/../vendor/autoload.php')
 	? __DIR__ . '/../vendor/autoload.php'
@@ -22,34 +22,26 @@ set_exception_handler(function ($e) use ($stderr) {
 });
 
 
-$command = new Command('php-extensions-finder', 'Finds PHP extensions required by code.');
-$command->addFlag('--help', 'Show this help', alias: '-h', standalone: true);
-$command->addArgument(
-	'path',
-	'Directory to scan',
-	optional: true,
-	normalizer: Normalizers::realPath(...),
-	default: getcwd(),
-	defaultDescription: 'current directory',
-);
+$command = Command::from(#[Cli\Command('Finds PHP extensions required by code.', name: 'php-extensions-finder')] function (
+	ParseResult $args,
+	Command $command,
+	#[Cli\Argument('Directory to scan', normalizer: [Normalizers::class, 'realPath'], defaultDescription: 'current directory')]
+	?string $path = null,
+) use ($stdout, $stderr): void {
+	if ($args->isEmpty()) { // a bare run recalls the usage and then scans the current directory
+		(new HelpRenderer($stdout))->render($command);
+	}
 
-$args = (new Parser)->parse($command);
-$helpRenderer = new HelpRenderer($stdout);
-if ($args['--help']) {
-	$helpRenderer->render($command);
-	exit;
-} elseif ($args->isEmpty()) { // a bare run recalls the usage and then scans the current directory
-	$helpRenderer->render($command);
-}
+	$finder = new Finder($stderr);
+	$list = $finder->scan($path ?? (string) getcwd());
 
-$finder = new Finder($stderr);
-$list = $finder->scan($args['path']);
+	$reporter = new Reporter($list);
+	$stdout->write($reporter->generateReport());
 
-$reporter = new Reporter($list);
-$stdout->write($reporter->generateReport());
+	$composer = $reporter->generateComposerJson();
+	$stdout->write("\nComposer\n--------\n" . json_encode($composer, JSON_PRETTY_PRINT));
 
-$composer = $reporter->generateComposerJson();
-$stdout->write("\nComposer\n--------\n" . json_encode($composer, JSON_PRETTY_PRINT));
-
-$phpIni = $reporter->generatePhpIni();
-$stdout->write("\n\nphp.ini\n-------\n" . $phpIni);
+	$phpIni = $reporter->generatePhpIni();
+	$stdout->write("\n\nphp.ini\n-------\n" . $phpIni);
+});
+exit((new Runner($command, out: $stdout, err: $stderr))->run());
