@@ -30,7 +30,6 @@ The tool outputs:
 - **`php-extensions-finder`**: Executable entry point that loads bootstrap
 - **`bootstrap.php`**: Sets up autoloading, exception handling, and CLI argument parsing
 - **`Finder`**: Main orchestrator that coordinates parsing
-  - Maintains list of core PHP extensions to filter out
   - Iterates through PHP files and manages the parsing pipeline
   - Delegates report generation to Reporter
 - **`Collector`**: AST visitor (extends NodeVisitorAbstract) that detects extension usage
@@ -53,7 +52,7 @@ This means detection happens at **analysis time** - the tool must run in an envi
 
 ### Core Extensions List
 
-The `$coreExtensions` array in Finder lists extensions that are always available and should be filtered from output:
+The `$coreExtensions` array in Reporter lists extensions that are always available and should be filtered from output:
 - Core, SPL, Reflection, standard, date, pcre, hash, json, random
 
 Update this list when PHP's bundled extensions change.
