@@ -19,7 +19,7 @@ Run the tool from the command line:
 ```
 
 The tool outputs:
-1. Detailed list of extensions found with file:line references
+1. Detailed list of extensions found with the files and symbols that use them
 2. JSON-formatted composer.json require block
 3. php.ini format with extension directives
 
@@ -29,9 +29,9 @@ The tool outputs:
 
 - **`php-extensions-finder`**: Executable entry point that loads bootstrap
 - **`bootstrap.php`**: Sets up autoloading, exception handling, and CLI argument parsing
+  - Runs Finder and passes its result to Reporter
 - **`Finder`**: Main orchestrator that coordinates parsing
   - Iterates through PHP files and manages the parsing pipeline
-  - Delegates report generation to Reporter
 - **`Collector`**: AST visitor (extends NodeVisitorAbstract) that detects extension usage
   - Tracks static calls, property fetches, class constants, new instances, function calls, and constant usage
   - Uses reflection to map detected symbols to their extensions
