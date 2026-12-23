@@ -47,6 +47,12 @@ composer global require dg/php-extensions-finder
 and make sure your global vendor binaries directory is in [your `$PATH` environment variable](https://getcomposer.org/doc/03-cli.md#global).
 
 
+Supported Versions
+------------------
+
+Version **2.3** is supported. Versions 2.2 and older have reached their end of support and receive no further fixes.
+
+
 Support Project
 ---------------
 
